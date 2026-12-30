@@ -7,20 +7,13 @@
 *{
     margin: 0;
     box-sizing: border-box;
-    font-family: 'Poppins';
+    font-family: 'Poppins', sans-serif;
 }
 .invisible{
     display: none;
 }
-.section-header{
-    position: absolute;
-    width: 100%;
-    height: 60%;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 0;
-    opacity: 0;
-    visibility: hidden;
+main > [id]{
+    scroll-margin-top: 72px;
 }
 
 .container{
@@ -128,19 +121,49 @@ main{
     margin-bottom: 20px;
 }
 
-.btn-download-cv{
-    background: linear-gradient(90deg, rgba(0,112,255,1) 0%, rgba(3,86,192,1) 100%);
-    border: none;    
-    border-radius:10px;
-    cursor: pointer;
-    color: rgb(255, 255, 255);
-    font-weight: 400;
-    height: 45px;
+.profile-headline{
+    font-weight: 600;
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    margin: 0 0 10px;
 }
-.btn-download-cv:hover{
-    transform: scale(1.09);
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.btn-secondary{
+    background: #fff;
+    border-color: #0356c0;
+    color: #0356c0;
 }
 
+.about-title{
+    margin-top: 0;
+}
+.experience-page .title,
+.portfolio-page .title{
+    margin: 0 0 24px;
+}
+.experience-list{
+    max-width: 920px;
+    margin: auto;
+    display: grid;
+    gap: 20px;
+    text-align: start;
+}
+.experience-list article{
+    padding: clamp(16px, 4vw, 28px);
+    border-left: 4px solid #006ffe;
+    border-radius: 10px;
+    background: #fff;
+}
+.experience-list h3{
+    margin-bottom: 8px;
+}
+.experience-date{
+    color: #555;
+    margin-bottom: 8px;
+}
 
 /*=========================================================*/
 /*Portfolio Page*/
@@ -197,14 +220,14 @@ main{
 
 [data-animation = "slide-left"]{
     opacity: 0;
-    transform: translate(-20%);
+    transform: translateX(-24px);
     transition: .3s ease-in .3s;
     --opacity: 1;
     --transform: translate(0);
 }
 [data-animation = "slide-right"]{
     opacity: 0;
-    transform: translate(20%);
+    transform: translateX(24px);
     transition: .3s ease-in .3s;
     --opacity: 1;
     --transform: translateX(0);
@@ -212,7 +235,7 @@ main{
 
 [data-animation = "slide-up"]{
     opacity: 0;
-    transform: translateY(100%);
+    transform: translateY(24px);
     transition: .3s ease-in .3s;
     --opacity: 1;
     --transform: translateY(0);
@@ -222,6 +245,13 @@ main{
     transform: var(--transform);
 }
 
+@media (prefers-reduced-motion: reduce){
+    [data-animation]{
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
 @media screen and (min-width:1024px){
     .section-data{
         flex: 2;

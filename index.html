@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carlos Cruzado</title>
+    <title>Carlos Cruzado · Analista Programador y Desarrollador Full Stack</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="./src/estilos/mediaquerys.css">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
@@ -17,16 +17,15 @@
                 <span class="title-1">Carlos</span>
                 <span class="title-2">Cruzado.</span>
             </div>            
-            <input type="checkbox" name="" id="check-btn-cv">
-            <nav>
+            <nav aria-label="Navegación principal">
                 <div class="hamburger-menu">
-                    <button class="btn-menu">
+                    <button type="button" class="btn-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
                         <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24">
                             <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"></path>
                         </svg>
                     </button>
-                    <div id="menu" class="center-div menu-end">
-                        <button class="btn-close-menu transform-btn-menu">
+                    <div id="menu" class="center-div menu-end" inert>
+                        <button type="button" class="btn-close-menu" aria-label="Cerrar menú">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="fill: rgb(255, 255, 255);">
                                 <path d="m16.192 6.344-4.243 4.242-4.242-4.242-1.414 1.414L10.535 12l-4.242 4.242 1.414 1.414 4.242-4.242 4.243 4.242 1.414-1.414L13.364 12l4.242-4.242z">
                             </path></svg>
@@ -38,7 +37,11 @@
                             </li>
                             <li class="option-nav-menu">
                                 <i class='bx bxs-chevron-right' style='color:#ffffff'></i>
-                                <a href="#about"><span>Sobre mi</span></a>
+                                <a href="#about"><span>Sobre mí</span></a>
+                            </li>
+                            <li class="option-nav-menu">
+                                <i class='bx bxs-chevron-right' style='color:#ffffff'></i>
+                                <a href="#experiencia"><span>Experiencia</span></a>
                             </li>
                             <li class="option-nav-menu">
                                 <i class='bx bxs-chevron-right' style='color:#ffffff'></i>
@@ -54,15 +57,16 @@
                 <div class="list-responsive">
                     <ul class="container-list">
                         <li class="option-nav"><a href="#home">Inicio</a><div class="bar-option-nav"></div></li>
-                        <li class="option-nav"><a href="#about">Sobre mi</a><div class="bar-option-nav"></div></li>
+                        <li class="option-nav"><a href="#about">Sobre mí</a><div class="bar-option-nav"></div></li>
+                        <li class="option-nav"><a href="#experiencia">Experiencia</a><div class="bar-option-nav"></div></li>
                         <li class="option-nav"><a href="#portfolio">Portafolio</a><div class="bar-option-nav"></div></li>
                         <li class="option-nav"><a href="#contact">Contacto</a><div class="bar-option-nav"></div></li>
                     </ul>
                 </div>
-                <a href="./downloads/Currículum Vitae  - Carlos Cruzado.pdf" download="Cv-Cruzado Diaz,Carlos.pdf">
-                    <button style=" max-height: 40px; margin-left: 10px;"
-                    class="btn-download-cv btn-hidden">CV</button> 
-                </a>     
+                <a class="btn-download-cv btn-header-cv btn-hidden" href="./downloads/Curr%C3%ADculum%20Vitae%20%20-%20Carlos%20Cruzado.pdf"
+                   download="CV-Carlos-Cruzado.pdf" aria-label="Descargar CV">
+                    <span class="cv-short">CV</span><span class="cv-long">Descargar CV</span>
+                </a>
                 
             </nav>
         </div>
@@ -70,7 +74,6 @@
     </header>
     <main>
         <div id="home" class="home-page">
-            <div class="section-header home-selector"></div>
             <div class="container main-container">
                 <div class="contact-buttons">
                     <a href="https://www.instagram.com/tadeo.crzd/">
@@ -100,15 +103,17 @@
                 </div>                             
                 <div class="up-main">
                     <div class="presentation-name">
-                        <div class="slide-name"></div><h1>Hola, soy Carlos</h1>
+                        <div class="slide-name"></div><h1>Carlos Cruzado</h1>
                     </div>
+                    <p class="profile-headline">Analista Programador · Desarrollador Full Stack</p>
                     <p class="p-info">
-                        Estudiante de Ingeneria de Sistemas, apasionado por la programacion.
+                        Desarrollo aplicaciones web con PHP, Laravel y Vue 3. Tengo experiencia en análisis de requerimientos, desarrollo de módulos de negocio y migración de sistemas legados.
                     </p>
-                    <a href="./downloads/Currículum Vitae  - Carlos Cruzado.pdf" download="Cv-Cruzado Diaz,Carlos.pdf">
-                        <button style="width: 200px; padding: 10px 20px; 
-                        font-size: .95em;" class="btn-download-cv">Descarga mi CV</button>
-                    </a>                    
+                    <div class="hero-actions">
+                        <a class="btn-download-cv" href="#portfolio">Ver proyectos</a>
+                        <a class="btn-download-cv btn-secondary" href="./downloads/Curr%C3%ADculum%20Vitae%20%20-%20Carlos%20Cruzado.pdf"
+                           download="CV-Carlos-Cruzado.pdf">Descargar CV</a>
+                    </div>
                 </div> 
                        
                 <div class="down-main">
@@ -119,10 +124,9 @@
             </div>            
         </div>   
         <div id="about"  class="page container about-page">
-            <div class="section-header about-selector"></div>
             <div class="section-container">
                 <div class="section-img">
-                    <div class="image-section" data-animatdion="slide-left" >
+                    <div class="image-section" data-animation="slide-left">
                         <div>
                             <img  class="img-about" src="src/img/image/aboutSVG.svg" alt="">
                         </div>
@@ -131,52 +135,50 @@
                 <div class="section-data">
                     <div class="section">
                         <div class="btn-about">
-                            <button id="btn-about-me" class="btn-page btn-selection btn-focus">Sobre Mi</button>
-                            <button id="btn-about-education" class="btn-page  btn-selection">Habilidades</button>
+                            <button type="button" id="btn-about-me" class="btn-page btn-selection btn-focus" aria-controls="perfil" aria-pressed="true">Sobre mí</button>
+                            <button type="button" id="btn-about-education" class="btn-page btn-selection" aria-controls="habilidades" aria-pressed="false">Habilidades</button>
                         </div>
                         <div class="section-info" data-animation="slide-right">
                             <div class="about-section">                                        
                                 <div class="about-info">
                                     <div class="paragraph">
-                                        <div class="paragraph-about">
+                                        <div class="paragraph-about" id="perfil">
                                             <div class="about">
-                                                <span class="title about-title">Sobre Mí:</span>
+                                                <h2 class="title about-title">Sobre mí</h2>
                                                 <p>
-                                                    Soy un estudiante de Ingeniería de Sistemas con una gran pasión por la tecnología y el desarrollo web. Me encanta aprender nuevas tecnologías y aplicarlas en proyectos reales. Actualmente, estoy enfocado en mejorar mis habilidades como desarrollador Full Stack, explorando tanto el frontend como el backend.
+                                                    Trabajo en el frontend y el backend de aplicaciones web. Mis herramientas principales son PHP, Laravel, Vue 3, JavaScript, SQL, APIs REST y Git.
                                                 </p>
                                             </div>
                                             <div class="education">
-                                                <span class="title about-title">Educación:</span>
+                                                <h2 class="title about-title">Educación</h2>
                                                 <div class="education-info">
-                                                    <p>2022 - actualidad</p>
-                                                    <p>Universidad Privada del Norte (UPN)</p>
-                                                    <p>Facultad de Ingeneria - InFgeneria de sistemas computacionales</p>
+                                                    <p>Grado de bachiller pendiente</p>
+                                                    <p>Ingeniería de Sistemas Computacionales</p>
+                                                    <p>Universidad Privada del Norte</p>
                                                 </div>
                                             </div>                                    
                                         </div>
-                                        <div class="paragraph-skills invisible">
+                                        <div class="paragraph-skills invisible" id="habilidades">
                                             <div class="habilidades-blandas">
-                                                <span>Habilidades Blandas</span>
+                                                <span>Habilidades blandas</span>
                                                 <ul>
-                                                    <li>Resolución de problenas</li>
+                                                    <li>Resolución de problemas</li>
                                                     <li>Adaptabilidad a nuevos entornos</li>
                                                     <li>Trabajo en equipo</li>
-                                                    <li>Pensamiento Lógico</li>
-                                                    <li>Gestion del tiempo</li>
+                                                    <li>Pensamiento lógico</li>
+                                                    <li>Gestión del tiempo</li>
                                                 </ul>
                                             </div>
                                             <div class="habilidades-tecnicas">
-                                                <span>Habilidades Tecnicas</span>
+                                                <span>Habilidades técnicas</span>
                                                 <div class="tecnicas-resaltantes">
+                                                    <div class="tecnica">PHP</div>
+                                                    <div class="tecnica">Laravel</div>
+                                                    <div class="tecnica">Vue 3</div>
                                                     <div class="tecnica">JavaScript</div>
-                                                    <div class="tecnica">HTML</div>
-                                                    <div class="tecnica">CSS</div>
-                                                    <div class="tecnica">React</div>
-                                                    <div class="tecnica">NodeJs</div>
                                                     <div class="tecnica">SQL</div>
+                                                    <div class="tecnica">APIs REST</div>
                                                     <div class="tecnica">Git</div>
-                                                    <div class="tecnica">Java</div>
-                                                    <div class="tecnica">C#</div>
                                                 </div>                                                
                                             </div>
                                         </div>
@@ -188,22 +190,41 @@
                 </div>         
             </div>              
         </div>
-        <div id="portfolio" class="page portfolio-page">
-            <div class="section-header portfolio-selector"></div>
+        <section id="experiencia" class="page experience-page">
             <div class="container">
-                <span class="title">Portafolio</span>
-                <h3>Aqui Les dejo mis proyectos</h3>
+                <h2 class="title">Experiencia</h2>
+                <div class="experience-list">
+                    <article>
+                        <h3>SONIEM · Programador</h3>
+                        <p class="experience-date"><time datetime="2026-01">Enero de 2026</time> a <time datetime="2026-10">octubre de 2026</time></p>
+                        <p>Participé en la migración progresiva de SIGOWEB, un sistema interno. Trabajé en el desarrollo de módulos con Laravel y Vue 3 y en la adecuación de bases de datos durante la transición.</p>
+                    </article>
+                    <article>
+                        <h3>Asociación Peruana para Soluciones de Conflictos e Intereses · Pasante de Ingeniería de Sistemas</h3>
+                        <p class="experience-date"><time datetime="2025-09">Septiembre de 2025</time> a <time datetime="2025-12">diciembre de 2025</time></p>
+                        <p>Desarrollé un sistema de gestión de conciliaciones con Java y Spring Boot. Implementé APIs REST para administrar expedientes, asignar conciliadores y generar documentos.</p>
+                    </article>
+                    <article>
+                        <h3>Alosistemas · Practicante de desarrollo de software</h3>
+                        <p class="experience-date"><time datetime="2025-03">Marzo de 2025</time> a <time datetime="2025-06">junio de 2025</time></p>
+                        <p>Desarrollé APIs REST con Node.js y Express y colaboré en la integración de geolocalización en una aplicación móvil con React Native.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="portfolio" class="page portfolio-page">
+            <div class="container">
+                <h2 class="title">Proyectos</h2>
                 <div class="cards-portfolio" data-animation="slide-up">
-                    
-                </div>          
-            </div>    
-        </div>
+                </div>
+                <p id="projects-status" role="status"></p>
+            </div>
+        </section>
         <div id="contact" class="section-headers container contact-page">
-            <div class="section-header contact-selector"></div>
             <div class="overlay-contact">
                 <div class="info-contact" data-animation="slide-right">
                     <div class="title-contact">
-                        <h1>Contacto</span>                        
+                        <h2>Contacto</h2>
                         <hr>
                     </div>
                     <div class="red-social-contact">

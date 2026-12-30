@@ -1,24 +1,15 @@
 @media (min-width: 720px){
-    .section-header{
-        height: 20px;
-    }
     .list-responsive{
         opacity: 1;
         visibility: visible;
         display: block;
     }
-    .btn-menu{
+    .hamburger-menu{
         display: none;
     }
     header nav{
         display: flex;
         flex-direction: row;
-    }
-    #check-btn-cv:checked + nav .btn-hidden{
-        width: 150px;
-    }
-    .header-title span{    
-        font-size: 1.5rem;
     }
     .main-container{
         flex-direction: row;
@@ -39,7 +30,7 @@
         font-weight: 700;
         margin: 10px 0;
     }
-    .title-contact h1{
+    .title-contact h2{
         font-size: 4rem;
         font-weight: 700;
     }
@@ -50,6 +41,17 @@
     }
 }
 
+@media (min-width: 900px){
+    .cv-short{
+        display: none;
+    }
+    .cv-long{
+        display: inline;
+    }
+    .header-title span{
+        font-size: 1.5rem;
+    }
+}
 @media (min-width: 1024px){
     .home-page{
         height: 90vh;

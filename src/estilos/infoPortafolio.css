@@ -6,12 +6,18 @@
 *{
     box-sizing: border-box;
     margin: 0;
-    font-family: 'Poppins';
+    font-family: 'Poppins', sans-serif;
 }    
+.detail-header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #fff;
+}
 .container{
     margin: 0 auto;
     max-width: 1300px;
-    padding: 20px;
+    padding: 10px;
 }
 .container-main{
     margin: 0 auto;
@@ -22,9 +28,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-.display-none{
-    display: none;
 }
 main h1{
     margin-bottom: 0;
@@ -43,14 +46,21 @@ main span{
 }
 .links-vista{
     display: flex;
-    flex-direction: column;
-    padding: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+.back-to-projects{
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #0356c0;
 }
 .tecnologias-container ul{
     display: flex;
     list-style: none;
     flex-wrap: wrap;
-    gap:20px;
+    gap: 10px;
+    padding: 0;
 }
 .tecnologias-container li{
     background-color: rgb(225, 225, 225);
@@ -65,28 +75,6 @@ main span{
 .imagenes-evidencia img{
     width: 100%;
 }
-.seccion-main > span:first-child{
-    font-weight: bold;
+.seccion-main h2{
     font-size: 1.4rem;
-}
-.btn-download-cv{
-    background: linear-gradient(90deg, rgba(0,112,255,1) 0%, rgba(3,86,192,1) 100%);
-    border: none;    
-    border-radius:10px;
-    cursor: pointer;
-    color: rgb(255, 255, 255);
-    font-weight: 400;
-    height: 45px;
-}
-.btn-download-cv:hover{
-    transform: scale(1.09);
-}
-.error-container{
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-}
-.error{
-    font-size: 3rem;
 }

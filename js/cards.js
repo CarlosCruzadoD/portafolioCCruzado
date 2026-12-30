@@ -1,47 +1,56 @@
+export function carta(proyecto) {
+    const { titulo, tipo, tecnologias, link, github } = proyecto;
+    const ficha = document.createElement('article');
+    ficha.className = 'card';
+    ficha.innerHTML = `
+        <div class="front-face" aria-hidden="true">
+            <div class="contents front">
+                <p></p>
+                <p class="bottom-bar"></p>
+                <span></span>
+            </div>
+        </div>
+        <div class="back-face">
+            <div class="contents back">
+                <h3></h3>
+                <p class="card-type"></p>
+                <ul></ul>
+                <div class="icons"></div>
+            </div>
+        </div>`;
 
-
-const carta = (titulo, tipo, tecno) => {
-    let tecnologiasHTML = '';
-    for (let i = 0; i < tecno.length; i++) {
-        if(i < 4){
-            tecnologiasHTML += `<li>${tecno[i]}</li>`
-        }
+    ficha.querySelector('.front p').textContent = titulo;
+    ficha.querySelector('.front span').textContent = tipo;
+    ficha.querySelector('h3').textContent = titulo;
+    ficha.querySelector('.card-type').textContent = tipo;
+    const lista = ficha.querySelector('ul');
+    for (const tecnologia of tecnologias.slice(0, 4)) {
+        const elemento = document.createElement('li');
+        elemento.textContent = tecnologia;
+        lista.append(elemento);
     }
-    let card = "<div class='card'>"+
-                        "<div class='front-face'>"+
-                            "<div class='contents front'>"+
-                                `<p>${titulo}</p>`+
-                                "<p class='bottom-bar'></p>"+
-                                "<div>"+
-                                    `<span>${tipo}</span>`+
-                                "</div>"+
-                            "</div>"+
-                        "</div>"+
-                        "<div class='back-face'>"+
-                            "<div class='contents back'>"+
-                                `<h2>${titulo}</h2>`+
-                                "<ul>"+
-                                    `${tecnologiasHTML}`+
-                                "</ul>"+
-                                "<h3>Leer mas</h3>"+
-                                "<div class='icons'>"+                 
-                                    "<div class='btn-card-back'>"+
-                                        "<button class='btn-cod-card'>"+
-                                            "<img src='src/img/icons/dev-icon.svg' alt=''>"+
-                                            "<span class='card-btn-info'>Codigo</span>"+
-                                        "</button>"+
-                                    "</div>"+
-                                    "<div class='btn-card-back'>"+
-                                        "<button class='btn-info-card'>"+
-                                            "<img src='src/img/icons/newpage-icon.svg' alt=''>"+
-                                            "<span class='card-btn-info'>Info</span>"+
-                                        "</button>"+
-                                    "</div>"+            
-                                "</div>"+
-                            "</div>"+
-                        "</div>"+
-                    "</div>";
- return card;
+
+    const acciones = ficha.querySelector('.icons');
+    const detalle = new URL('infoPortafolio.html', document.baseURI);
+    detalle.searchParams.set('titulo', titulo);
+    acciones.append(crearEnlace('Ver ficha', detalle.href, titulo));
+    if (link) {
+        acciones.append(crearEnlace('Demo', link, titulo, true));
+    }
+    if (github) {
+        acciones.append(crearEnlace('Código', github, titulo, true));
+    }
+    return ficha;
 }
 
-export default {carta};
+function crearEnlace(texto, url, titulo, externo = false) {
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.textContent = texto;
+    enlace.setAttribute('aria-label', texto + ' · ' + titulo);
+    if (externo) {
+        enlace.target = '_blank';
+        enlace.rel = 'noopener noreferrer';
+    }
+    return enlace;
+}

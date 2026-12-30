@@ -2,92 +2,143 @@
   {
     "titulo": "Biblioteca Virtual",
     "tipo": "Proyecto personal",
-    "tecnologias": [
-      "JavaScript",
-      "React",
-      "HTML",
-      "CSS",
-      "Node.js",
-      "Express",
-      "MySQL"
-    ],
-    "descripcion": "Este proyecto es una aplicacion FullStack para demostrar mis habilidades, tanto el en backend como en el frontEnd.\n Es una aplicacion que sirve para poder guardar archivos pdf en una Base de datos.",
+    "tecnologias": ["React", "Node.js", "Express", "MySQL", "JavaScript", "HTML", "CSS"],
+    "descripcion": "Aplicación web para cargar, guardar y consultar libros en PDF. Desarrollé la interfaz con React, el backend con Node.js y Express y la persistencia de los documentos con MySQL.",
     "imagen": [
-      "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1.png",
-      "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img2.png",
-      "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img3.png",
-      "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img4.png"
+      {
+        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1.png",
+        "alt": "Portada de Biblioteca Virtual con acceso al catálogo de documentos."
+      },
+      {
+        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img2.png",
+        "alt": "Formulario para cargar un PDF e ingresar su título, autor y sinopsis."
+      },
+      {
+        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img3.png",
+        "alt": "Catálogo de libros con portadas y opciones para leer o consultar la ficha."
+      },
+      {
+        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img4.png",
+        "alt": "Ficha de un libro con su portada, sinopsis y opciones de edición."
+      }
     ],
     "link": "https://elaborate-cupcake-09c31a.netlify.app/",
     "github": "https://github.com/CarlosCruzadoD/biblioteca-documents"
   },
   {
-    "titulo": "Cuentos Historicos",
+    "titulo": "Dashboard Librería El Amauta",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["JavaScript", "HTML", "CSS"],
-    "descripcion": "Este proyecto, es un trabajo final de la universidad. Esta desarrollado con HTML, CSS y JavaScript puro.\n La pagina es un cuenta cuentos diseñado para que lo puedan usar niños con discapacidad visual, manejo en el teclado. Al entrar en cada cuento se iniciara un audio que narrará el cuento.",
+    "tecnologias": ["Java", "Spring Boot", "MySQL", "Tailwind CSS"],
+    "descripcion": "Proyecto universitario para gestionar datos de una librería y visualizar estadísticas de libros, clientes y préstamos. Implementé controladores REST y validaciones con Spring Boot. El panel usa Tailwind CSS y almacena los datos en MySQL.",
     "imagen": [
-      "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img1.png",
-      "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img2.png",
-      "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3.png",
-      "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img4.png",
-      "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img5.png"
+      {
+        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img1.png",
+        "alt": "Pantalla de inicio de sesión del panel de El Amauta."
+      },
+      {
+        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img2.png",
+        "alt": "Formulario para agregar un libro sobre el catálogo de El Amauta."
+      },
+      {
+        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img3.png",
+        "alt": "Vista de gestión de trabajadores con buscador, estados y acciones."
+      },
+      {
+        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4.png",
+        "alt": "Panel de estadísticas de libros, clientes, préstamos y trabajadores."
+      }
     ],
-    "link": "",
-    "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos"
+    "github": "https://github.com/CarlosCruzadoD/springboot-fullstack"
   },
   {
-    "titulo": "Tienda Martita",
+    "titulo": "Cuentos Históricos",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["Java", "MySQL"],
-    "descripcion": "Este proyecto, es un trabajo final de la universidad. Esta con el lenguaje Java, a su vez, cuenta con una conexión a MySQL para poder almacenar los datos.\n La aplicación permite realizar ventas; agregar, modificar, eliminar productos de la tienda, usuarios, etc. ",
+    "tecnologias": ["JavaScript", "HTML", "CSS"],
+    "descripcion": "Sitio de cuentos infantiles diseñado para niños con discapacidad visual. Permite navegar por teclado y reproduce la narración en audio al abrir cada cuento. Está desarrollado con HTML, CSS y JavaScript.",
     "imagen": [
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img1.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img2.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img3.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img4.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img5.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img6.png",
-      "./src/img/imageProyects/TiendaMartita/TiendaMartita-img7.png"
+      {
+        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img1.png",
+        "alt": "Pantalla de bienvenida con una ilustración de dos niños sobre un libro y un botón para empezar."
+      },
+      {
+        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img2.png",
+        "alt": "Formulario de inicio de sesión junto a la ilustración de bienvenida."
+      },
+      {
+        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3.png",
+        "alt": "Catálogo con buscador y portadas de los cuentos disponibles."
+      },
+      {
+        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img4.png",
+        "alt": "Vista previa de Un cuento de Navidad junto al catálogo de historias."
+      },
+      {
+        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img5.png",
+        "alt": "Vista de lectura de Un cuento de Navidad con el texto y los controles del cuento."
+      }
     ],
-    "link": "",
     "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos"
   },
   {
     "titulo": "Landing Page IE",
     "tipo": "Proyecto personal",
     "tecnologias": ["Astro", "JavaScript", "HTML", "CSS"],
-    "descripcion": "Este proyecto es una landing page desarrollada con Astro. Cuenta con un diseño moderno y responsive, orientado a una institución educativa para presentar información relevante de manera clara y atractiva.\nFue desplegado en GitHub Pages, lo que permite su acceso desde cualquier dispositivo con conexión a internet.",
+    "descripcion": "Página informativa adaptable a distintos tamaños de pantalla para una institución educativa. Presenta la propuesta del colegio, sus instalaciones y el formulario de admisiones. Está desarrollada con Astro y publicada en GitHub Pages.",
     "imagen": [
-      "./src/img/imageProyects/LandingPageIE/LandingPageIE-img1.png",
-      "./src/img/imageProyects/LandingPageIE/LandingPageIE-img2.png",
-      "./src/img/imageProyects/LandingPageIE/LandingPageIE-img3.png",
-      "./src/img/imageProyects/LandingPageIE/LandingPageIE-img4.png"
+      {
+        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img1.png",
+        "alt": "Portada del Colegio Nuestra Señora de Montserrat con una presentación y un enlace de contacto."
+      },
+      {
+        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img2.png",
+        "alt": "Formulario de admisiones sobre una fotografía del alumnado."
+      },
+      {
+        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img3.png",
+        "alt": "Sección de instalaciones y recursos con una lista de los servicios del colegio."
+      },
+      {
+        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img4.png",
+        "alt": "Tarjetas sobre la trayectoria, el enfoque educativo, la infraestructura y el equipo docente."
+      }
     ],
     "link": "https://carloscruzadod.github.io/landing-page-astro-ie/",
     "github": "https://github.com/CarlosCruzadoD/landing-page-astro-ie"
   },
   {
-    "titulo": "Dashboard Libreria El Amauta",
+    "titulo": "Tienda Martita",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["Java", "SpringBoot", "TailwindCSS"],
-    "descripcion": "Este proyecto es un dashboard desarrollado con Spring Boot en Java, como parte de mi formación académica. Permite la gestión de datos a través de controladores REST, validaciones con anotaciones y conexión a una base de datos MySQL.\nEl sistema fue diseñado para mostrar estadísticas y administrar información de manera eficiente, aplicando buenas prácticas en la arquitectura y organización del código.",
+    "tecnologias": ["Java", "MySQL"],
+    "descripcion": "Aplicación de escritorio para registrar ventas y administrar productos, inventario y usuarios de una tienda de ropa. Está desarrollada en Java y usa MySQL para almacenar los datos.",
     "imagen": [
-      "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img1.png",
-      "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img2.png",
-      "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img3.png",
-      "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4.png"
-    ],
-    "link": "",
-    "github": "https://github.com/CarlosCruzadoD/springboot-fullstack"
-  },
-  {
-    "titulo": "AloSisteas",
-    "tipo": "Experiencia laboral",
-    "tecnologias": ["React", "Node.js", "JavaScript"],
-    "descripcion": "Durante mi experiencia en Alosistemas, colaboré en el desarrollo backend y móvil utilizando Node.js, Express, React Native y MySQL. Implementé APIs RESTful, autenticación con JWT e integración de funcionalidades móviles como geolocalización y sensores, fortaleciendo mis habilidades en programación y trabajo en equipo.",
-    "imagen": [],
-    "link": "",
-    "github": "https://github.com/alosistemas"
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img1.png",
+        "alt": "Pantalla de inicio de sesión de la tienda de ropa Martita."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img2.png",
+        "alt": "Pantalla de bienvenida con el perfil de una trabajadora y el menú de operaciones."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img3.png",
+        "alt": "Pantalla de bienvenida con el perfil de un trabajador y sus datos de contacto."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img4.png",
+        "alt": "Reporte de ventas con filtros y una opción para exportar a Excel."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img5.png",
+        "alt": "Consulta de inventario con un listado de productos y filtros por marca, categoría y proveedor."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img6.png",
+        "alt": "Diagrama de las tablas y relaciones de la base de datos de la tienda."
+      },
+      {
+        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img7.png",
+        "alt": "Vista tabular de los registros de trabajadores en la base de datos."
+      }
+    ]
   }
 ]
