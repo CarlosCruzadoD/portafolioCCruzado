@@ -1,26 +1,24 @@
 import './styles/home.css'
+import { cvDownload } from '../projects'
+
 interface HomeProps {
-  title: string;
-  desc: string;
-  btn: string;
+  headline: string
+  description: string
+  cv: string
+  projects: string
 }
-export const Home = ({title, desc, btn}:HomeProps) => {
-  return (
-    <section className="home p-5">
-      <div className="home-info max-w-[1200px] w-full min-h-[540px] flex flex-col justify-center items-center p-5">
-        <h2 className="font-light text-center">
-          {title} <strong className="font-bold">Carlos Cruzado</strong>
-        </h2>
-        <h3 className="font-light"></h3>
-        <span className="font-light max-w-[500px] text-center mb-10">
-          {desc}
-        </span>
-        <div className="main-btn flex flex-wrap">
-          <a href='../assets/downloads/Currículum Vitae  - Carlos Cruzado.pdf'
-             download="Cv-Cruzado Diaz,Carlos.pdf" className="shadow">{btn}</a>
-          <a href='https://github.com/CarlosCruzadoD' target='_blank' className="shadow">Github</a>
-        </div>
+
+export const Home = ({ headline, description, cv, projects }: HomeProps) => (
+  <section id="home" className="home px-5 pb-5 pt-24">
+    <div className="home-info max-w-[1200px] w-full min-h-[540px] flex flex-col justify-center items-center p-5">
+      <h1 className="font-bold text-center">Carlos Cruzado</h1>
+      <p className="home-headline font-medium text-center">{headline}</p>
+      <p className="home-description font-light max-w-[640px] text-center">{description}</p>
+      <div className="main-btn flex flex-wrap justify-center">
+        <a href="#portfolio" className="shadow">{projects}</a>
+        <a {...cvDownload} className="shadow">{cv}</a>
+        <a href="https://github.com/CarlosCruzadoD" target="_blank" rel="noopener noreferrer" className="shadow">GitHub</a>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+)

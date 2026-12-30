@@ -4,6 +4,14 @@ import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(),  tailwindcss()],
-  base: "/",
+  plugins: [react(), tailwindcss()],
+  base: "/portafolioCCruzado/",
+  build: {
+    rollupOptions: {
+      input: {
+        portfolio: 'index.html',
+        project: 'infoPortafolio.html',
+      },
+    },
+  },
 })

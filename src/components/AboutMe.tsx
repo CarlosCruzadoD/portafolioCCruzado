@@ -3,14 +3,18 @@ import './styles/aboutMe.css';
 
 interface AboutMeProps {
   title: string;
-  desc: string;
-  title2: string;
+  description: string;
+  skills: string;
   tools: string;
+  education: string;
+  degree: string;
+  university: string;
+  degreeStatus: string;
 }
 
-const AboutMe = ({title, desc, title2, tools}:AboutMeProps) => {
+const AboutMe = ({ title, description, skills, tools, education, degree, university, degreeStatus }: AboutMeProps) => {
   return (
-    <section className="about-me">
+    <section id="about" className="about-me">
       <div className="max-w-[1200px] mx-auto py-40 text-center flex flex-col">
         <div className="about-me-container">
           <SectionSvg>
@@ -26,11 +30,11 @@ const AboutMe = ({title, desc, title2, tools}:AboutMeProps) => {
           </SectionSvg>
           <h2 className="font-bold">{title}</h2>
           <p className="text-xl mt-5 p-5">
-            {desc}
+            {description}
           </p>
         </div>
         <div className="skills-container mt-20">
-          <h3 className="font-medium">{title2}</h3>
+          <h3 className="font-medium">{skills}</h3>
           <div className="card-skills-container grid gap-[10px] p-5">
             <div className="card-skills row-1 col-1">
               <div className="flex items-center justify-center gap-2">
@@ -48,10 +52,7 @@ const AboutMe = ({title, desc, title2, tools}:AboutMeProps) => {
               </div>
               <div className="flex-2/3 flex items-center justify-center">
                 <ul>
-                  <li>React</li>
-                  <li>Astro</li>
-                  <li>TypeScript</li>
-                  <li>Tailwind CSS</li>
+                  <li>Vue 3</li>
                   <li>JavaScript</li>
                 </ul>
               </div>
@@ -71,11 +72,9 @@ const AboutMe = ({title, desc, title2, tools}:AboutMeProps) => {
               </div>
               <div className="flex-2/3 flex items-center justify-center">
                 <ul>
-                  <li>NodeJS</li>
-                  <li>Express</li>
-                  <li>MySql</li>
-                  <li>Java</li>
-                  <li>Spring</li>
+                  <li>PHP</li>
+                  <li>Laravel</li>
+                  <li>REST APIs</li>
                 </ul>
               </div>
             </div>
@@ -96,14 +95,17 @@ const AboutMe = ({title, desc, title2, tools}:AboutMeProps) => {
               <div className="flex-2/3 flex items-center justify-center">
                 <ul>
                   <li>Git</li>
-                  <li>Docker</li>
-                  <li>MySql</li>
-                  <li>Vercel</li>
-                  <li>AWS</li>
+                  <li>SQL</li>
                 </ul>
               </div>
             </div>
           </div>
+        </div>
+        <div className="mt-12 px-5">
+          <h3 className="font-medium">{education}</h3>
+          <p className="mt-3 font-semibold">{degree}</p>
+          <p>{university}</p>
+          <p className="mt-2">{degreeStatus}</p>
         </div>
       </div>
     </section>

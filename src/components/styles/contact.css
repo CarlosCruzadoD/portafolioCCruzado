@@ -15,14 +15,14 @@
   .overlay-contact {
     background: var(--bg-secondary);
     border-radius: 50px;
-    padding: 40px;
+    padding: clamp(16px, 4vw, 40px);
     min-height: 500px;
     align-items: center;
     transition: 500ms background 100ms;
     justify-content: center;
   }
   .red-social-contact div {
-    padding: 20px;
+    padding: 12px;
   }
   .red-social-contact div {
     display: flex;
@@ -33,6 +33,9 @@
     width: 30%;
     text-align: left;
     font-weight: bold;
+  }
+  .red-social-contact span:last-child {
+    overflow-wrap: anywhere;
   }
   .ubicacion {
     display: flex;
@@ -54,6 +57,7 @@
   }
   .btn-contact {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     justify-content: center;
     padding: 10px;

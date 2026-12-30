@@ -17,23 +17,23 @@
   transition: 500ms background 100ms, 500ms box-shadow 500ms ;
   border-radius: 50px;
 }
-.home-info h2 {
-  font-size: 3rem;
+.home-info h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
 }
-.home-info h3 {
-  font-size: 1.5rem;
+.home-headline {
+  font-size: clamp(1rem, 3.5vw, 1.5rem);
 }
-.home-info span {
+.home-description {
   margin-top: 20px;
-  font-size: 1.4rem;
+  font-size: clamp(1rem, 3vw, 1.25rem);
 }
 .main-btn {
   margin-top: 20px;
   display: flex;
-  gap: 20px;
+  gap: 12px;
 }
 .main-btn a {
-  padding: 10px 40px;
+  padding: 10px clamp(14px, 4vw, 32px);
   border-radius: 50px;
   border: none;
   cursor: pointer;
@@ -48,7 +48,7 @@
   background: var(--primary);
   color: #e5e5e5;
 }
-.main-btn a:last-child {
+.main-btn a:not(:first-child) {
   background: var(--bg-secondary);
   color: var(--fg);
 }

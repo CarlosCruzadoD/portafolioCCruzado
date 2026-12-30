@@ -1,24 +1,18 @@
-import CardProject, { type CardProjectProps } from "./Projects/CardProject";
+import CardProject from "./Projects/CardProject";
+import type { ProjectLabels } from "./Projects/ProjectLinks";
+import type { Project } from "../projects";
 import SectionSvg from "./SectionSvg";
 import './styles/projects.css';
 
-interface ProjectJson{
-  title: string;
-  type: string;
-  tech: string[];
-  desc: string;
-  image: string[];
-  link: string;
-  github: string
-}
 interface ProjectProp {
   title: string;
-  desc: string;
-  projects: ProjectJson[];
+  projects: Project[];
+  labels: ProjectLabels;
 }
 const Projects = (prop: ProjectProp) => {
   return (
-    <section className="projects">
+    <section id="portfolio" className="projects">
+      <span id="projects" aria-hidden="true" />
       <div className="max-w-[1200px] mx-auto py-40 text-center flex flex-col">
         <SectionSvg>
           <svg
@@ -33,18 +27,14 @@ const Projects = (prop: ProjectProp) => {
         </SectionSvg>
 
         <h2>{prop.title}</h2>
-        <span>{prop.desc}</span>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-15 p-5">
           {
             prop.projects.map((project, index) => (
               <CardProject 
-                key={index}
-                title={project.title}
-                desc={project.desc}
-                tags={project.tech}
-                image={project.image[0]}
-                linkCode={project.github}
-                linkLive={project.link}
+                key={project.titulo}
+                project={project}
+                labels={prop.labels}
+                featured={index === 0}
               />
             ))
           }

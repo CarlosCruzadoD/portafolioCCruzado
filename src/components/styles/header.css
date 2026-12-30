@@ -12,7 +12,7 @@ header {
   cursor: pointer;
   z-index: 1000;
 }
-.hamburguer-menu div {
+.hamburguer-menu span {
   width: 35px;
   height: 7px;
   background: var(--fg);
@@ -22,18 +22,18 @@ header {
   transition: 600ms transform 100ms, 300ms background 100ms;
 }
 
-.menu-container input:checked + .hamburguer-menu .menu-top {
+.menu-container[data-open="true"] .menu-top {
   background: var(--fg);
   transform: translateY(-3px) rotate(43deg);
   transition: 600ms transform 100ms, 300ms background 100ms;
 }
-.menu-container input:checked + label .menu-bottom {
+.menu-container[data-open="true"] .menu-bottom {
   background: var(--fg);
   transform: translateY(3px) rotate(-43deg);
   transition: 600ms transform 100ms, 300ms background 100ms;
 }
 
-.menu-container input:checked + label .menu-middle {
+.menu-container[data-open="true"] .menu-middle {
   opacity: 0;
   transform: translateX(20px);
   transition: 200ms opacity 0ms, 400ms transform 0ms;
@@ -55,7 +55,7 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   transform: translateY(-100%);
   opacity: 0;
   transition: 400ms transform 400ms, 500ms opacity 200ms;
@@ -72,8 +72,10 @@ header {
   z-index: 999;
   width: 100%;
   height: 100%;
+  overflow-y: auto;
+  padding: 54px 12px 24px;
 }
-.menu-container input:checked ~ .list-menu-container {
+.menu-container[data-open="true"] .list-menu-container {
   transform: translateY(0);
   opacity: 1;
   transition: 400ms transform 100ms, 500ms opacity 200ms;
@@ -83,7 +85,7 @@ header {
   transform: translateX(-50%);
   opacity: 0;
   cursor: pointer;
-  padding: 20px 10px;
+  padding: clamp(6px, 2vh, 16px) 10px;
   border-radius: 0 0 0 10px;
   position: relative;
   transition: 100ms transform 100ms, 300ms opacity 50ms;
@@ -109,7 +111,7 @@ header {
   border-radius: 50px;
   transition: 100ms height 00ms, 100ms width 100ms;
 }
-.menu-container input:checked ~ .list-menu-container ul li {
+.menu-container[data-open="true"] .list-menu-container ul li {
   transform: translateX(0);
   opacity: 1;
   transition: 400ms transform 400ms, 300ms opacity 400ms;
@@ -139,7 +141,7 @@ header {
   background: rgba(115, 115, 115, 0.555);
 }
 .list-header {
-  /* background: var(--bg-primary); */
+  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
   transition: 400ms background 100ms;
 }
 

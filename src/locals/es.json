@@ -1,17 +1,26 @@
 {
   "header": {
+    "navigation": "Navegación principal",
+    "open": "Abrir menú",
+    "close": "Cerrar menú",
+    "language": "Idioma",
+    "theme": "Cambiar tema",
     "links": [
       {
         "name": "Inicio",
         "path": "#home"
       },
       {
-        "name": "Sobre mi",
+        "name": "Sobre mí",
         "path": "#about"
       },
       {
+        "name": "Experiencia",
+        "path": "#experiencia"
+      },
+      {
         "name": "Portafolio",
-        "path": "#projects"
+        "path": "#portfolio"
       },
       {
         "name": "Contacto",
@@ -20,75 +29,53 @@
     ]
   },
   "home": {
-    "title": "Hola, soy",
-    "description": "Estudiante de desarrollo de software con enfoque fullstack",
-    "button": "Descargar CV"
+    "headline": "Analista Programador · Desarrollador Full Stack",
+    "description": "Desarrollo aplicaciones web con PHP, Laravel y Vue 3. Tengo experiencia en análisis de requerimientos, desarrollo de módulos de negocio y migración de sistemas legados.",
+    "cv": "Descargar CV",
+    "projects": "Ver proyectos"
   },
   "about": {
-    "title": "Sobre mi",
-    "description": "Soy un estudiante de Ingeniería de Sistemas con una gran pasión por la tecnología y el desarrollo web. Me encanta aprender nuevas tecnologías y aplicarlas en proyectos reales. Actualmente, estoy enfocado en mejorar mis habilidades como desarrollador Full Stack, explorando tanto el frontend como el backend.",
-    "skills": "Habilidades y tecnologias",
-    "tools": "Herramientas"
+    "title": "Sobre mí",
+    "description": "Trabajo en el frontend y el backend de aplicaciones web. Mis herramientas principales son PHP, Laravel, Vue 3, JavaScript, SQL, APIs REST y Git.",
+    "skills": "Habilidades y tecnologías",
+    "tools": "Datos y herramientas",
+    "education": "Educación",
+    "degree": "Ingeniería de Sistemas Computacionales",
+    "university": "Universidad Privada del Norte",
+    "degreeStatus": "Grado de bachiller pendiente"
+  },
+  "experience": {
+    "title": "Experiencia",
+    "entries": [
+      {
+        "organization": "SONIEM",
+        "role": "Programador",
+        "period": "Enero de 2026 a octubre de 2026",
+        "description": "Participé en la migración progresiva de SIGOWEB, un sistema interno. Trabajé en el desarrollo de módulos con Laravel y Vue 3 y en la adecuación de bases de datos durante la transición."
+      },
+      {
+        "organization": "Asociación Peruana para Soluciones de Conflictos e Intereses",
+        "role": "Pasante de Ingeniería de Sistemas",
+        "period": "Septiembre de 2025 a diciembre de 2025",
+        "description": "Desarrollé un sistema de gestión de conciliaciones con Java y Spring Boot. Implementé APIs REST para administrar expedientes, asignar conciliadores y generar documentos."
+      },
+      {
+        "organization": "Alosistemas",
+        "role": "Practicante de desarrollo de software",
+        "period": "Marzo de 2025 a junio de 2025",
+        "description": "Desarrollé APIs REST con Node.js y Express y colaboré en la integración de geolocalización en una aplicación móvil con React Native."
+      }
+    ]
   },
   "projects": {
     "title": "Proyectos",
-    "description": "Todos los trabajos que he participado",
-    "projects": [
-      {
-        "title": "Biblioteca Virtual",
-        "type": "Proyecto personal",
-        "tech": [
-          "JavaScript",
-          "React",
-          "HTML",
-          "CSS",
-          "Node.js",
-          "Express",
-          "MySQL"
-        ],
-        "desc": "Este proyecto es una aplicacion FullStack para demostrar mis habilidades, tanto el en backend como en el frontEnd.\n Es una aplicacion que sirve para poder guardar archivos pdf en una Base de datos.",
-        "image": [
-          "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1.png",
-          "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img2.png",
-          "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img3.png",
-          "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img4.png"
-        ],
-        "link": "https://elaborate-cupcake-09c31a.netlify.app/",
-        "github": "https://github.com/CarlosCruzadoD/biblioteca-documents"
-      },
-      {
-        "title": "Cuentos Historicos",
-        "type": "Proyecto universitario",
-        "tech": ["JavaScript", "HTML", "CSS"],
-        "desc": "Este proyecto, es un trabajo final de la universidad. Esta desarrollado con HTML, CSS y JavaScript puro.\n La pagina es un cuenta cuentos diseñado para que lo puedan usar niños con discapacidad visual, manejo en el teclado. Al entrar en cada cuento se iniciara un audio que narrará el cuento.",
-        "image": [
-          "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img1.png",
-          "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img2.png",
-          "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3.png",
-          "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img4.png",
-          "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img5.png"
-        ],
-        "link": "",
-        "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos"
-      },
-      {
-        "title": "Tienda Martita",
-        "type": "Proyecto universitario",
-        "tech": ["Java", "MySQL"],
-        "desc": "Este proyecto, es un trabajo final de la universidad. Esta con el lenguaje Java, a su vez, cuenta con una conexión a MySQL para poder almacenar los datos.\n La aplicación permite realizar ventas; agregar, modificar, eliminar productos de la tienda, usuarios, etc. ",
-        "image": [
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img1.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img2.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img3.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img4.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img5.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img6.png",
-          "./src/img/imageProyects/TiendaMartita/TiendaMartita-img7.png"
-        ],
-        "link": "",
-        "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos"
-      }
-    ]
+    "details": "Ver ficha",
+    "demo": "Ver demo",
+    "code": "Ver código",
+    "back": "Volver a proyectos",
+    "technologies": "Tecnologías",
+    "screenshots": "Capturas",
+    "missing": "No se encontró el proyecto."
   },
   "contact": {
     "title": "Contacto",
@@ -97,9 +84,7 @@
       "name": "Nombre",
       "email": "Correo electrónico",
       "message": "Mensaje",
-      "button": "Enviar Mensaje",
-      "success": "Mensaje enviado con éxito",
-      "error": "Error al enviar el mensaje, por favor intenta de nuevo"
+      "button": "Abrir en correo"
     }
   }
 }

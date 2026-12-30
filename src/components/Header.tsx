@@ -1,74 +1,87 @@
-import { Language } from "./Header/Language";
-import ThemeSelection from "./Header/ThemeSelection";
-import "./styles/header.css";
+import { useEffect, useRef, useState } from 'react'
+import { Language } from './Header/Language'
+import ThemeSelection from './Header/ThemeSelection'
+import './styles/header.css'
 
 interface HeaderProps {
-  home: string;
-  about: string;
-  portafolio: string;
-  contact: string;
+  links: { name: string; path: string }[]
+  labels: { navigation: string; open: string; close: string; language: string; theme: string }
+  language: 'es' | 'en'
+  onLanguageChange: (language: 'es' | 'en') => void
+  theme: 'light' | 'dark'
+  onToggleTheme: () => void
 }
 
-const Header = ({home, about, portafolio, contact}: HeaderProps) => {
+const Header = ({ links, labels, language, onLanguageChange, theme, onToggleTheme }: HeaderProps) => {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const desktop = window.matchMedia('(min-width: 64rem)')
+    const closeAtDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) setMenuOpen(false)
+    }
+    document.body.classList.add('mobile-menu-open')
+    desktop.addEventListener('change', closeAtDesktop)
+    return () => {
+      document.body.classList.remove('mobile-menu-open')
+      desktop.removeEventListener('change', closeAtDesktop)
+    }
+  }, [menuOpen])
+
+  const languageControl = <Language language={language} onChange={onLanguageChange} label={labels.language} />
+  const themeControl = <ThemeSelection theme={theme} onToggle={onToggleTheme} label={labels.theme} />
+
   return (
-    <header className="fixed w-full">
-      <div className="lg:hidden menu-container flex justify-end p-3">
-        <input type="checkbox" id="menu" className="hidden" />
-        <label htmlFor="menu" className="hamburguer-menu">
-          <div className="menu-top"></div>
-          <div className="menu-middle"></div>
-          <div className="menu-bottom"></div>
-        </label>
-        <div className="list-menu-container">
+    <header className="fixed top-0 z-50 w-full" onKeyDown={event => {
+      if (event.key === 'Escape' && !event.defaultPrevented && menuOpen) {
+        setMenuOpen(false)
+        menuButton.current?.focus()
+      }
+    }}>
+      <div className="lg:hidden menu-container flex justify-end p-3" data-open={menuOpen}>
+        <button
+          ref={menuButton}
+          type="button"
+          className="hamburguer-menu"
+          aria-controls="mobile-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? labels.close : labels.open}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span className="menu-top" />
+          <span className="menu-middle" />
+          <span className="menu-bottom" />
+        </button>
+        <nav id="mobile-navigation" className="list-menu-container" aria-label={labels.navigation} inert={!menuOpen}>
           <div className="list-menu-hamburguer">
-            <ul className="min-w-[400px] text-center flex flex-col gap-10 overflow-auto p-4">
-              <li>
-                <a className="z-50" href="/">
-                  {home}
-                </a>
-              </li>
-              <li>
-                <a href="/">{about}</a>
-              </li>
-              <li>
-                <a href="/">{portafolio}</a>
-              </li>
-              <li>
-                <a href="/">{contact}</a>
-              </li>
+            <ul className="w-full max-w-[400px] text-center flex flex-col gap-1 p-4">
+              {links.map(link => (
+                <li key={link.path}><a href={link.path} onClick={() => setMenuOpen(false)}>{link.name}</a></li>
+              ))}
             </ul>
-            <div className="flex mt-4">
-              <ThemeSelection />
-              <Language />
+            <div className="flex flex-wrap justify-center gap-4 px-4">
+              {themeControl}
+              {languageControl}
             </div>
           </div>
-        </div>
+        </nav>
       </div>
-      <div className="hidden lg:flex py-4">
-        <Language />
-        <div className="backdrop-blur-lg list-header w-full flex justify-between shadow-xl rounded-4xl items-center py-6 px-6 max-w-[1200px] mx-10">
-          <h1 className="text-2xl">Carlos Cruzado</h1>
-          <nav>
-            <ul className="flex gap-4">
-              <li>
-                <a href="/">{home}</a>
-              </li>
-              <li>
-                <a href="/">{about}</a>
-              </li>
-              <li>
-                <a href="/">{portafolio}</a>
-              </li>
-              <li>
-                <a href="/">{contact}</a>
-              </li>
+      <div className="hidden lg:flex items-center gap-4 px-6 py-4">
+        {languageControl}
+        <div className="backdrop-blur-lg list-header flex-1 flex justify-between gap-4 shadow-xl rounded-4xl items-center py-5 px-6 max-w-[1200px] mx-auto">
+          <a href={links[0].path} className="text-xl xl:text-2xl whitespace-nowrap">Carlos Cruzado</a>
+          <nav aria-label={labels.navigation}>
+            <ul className="flex gap-3 xl:gap-4 whitespace-nowrap">
+              {links.map(link => <li key={link.path}><a href={link.path}>{link.name}</a></li>)}
             </ul>
           </nav>
         </div>
-        <ThemeSelection />
+        {themeControl}
       </div>
     </header>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header

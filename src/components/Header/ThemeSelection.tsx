@@ -1,38 +1,12 @@
-import { useEffect, useState } from "react";
 import "../styles/header.css";
 
 type Theme = "dark" | "light";
 
-const ThemeSelection = () => {
-  const [theme, setTheme] = useState<Theme | null>(null);
-  useEffect(() => {
-    const preferredTheme: Theme =
-      (localStorage.getItem("theme") as Theme) ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light");
-
-    setTheme(preferredTheme);
-    document.documentElement.dataset.theme = preferredTheme;
-
-  }, []);
-  useEffect(() => {
-    if (theme) {
-      document.documentElement.dataset.theme = theme;
-      localStorage.setItem("theme", theme);
-    }
-  }, [theme]);
-
-  const handleTheme = () => {
-    if (theme === "light") setTheme("dark");
-    else setTheme("light");
-  };
-  if (!theme) return null; // 👈 evita render hasta tener el valor definitivo
-
+const ThemeSelection = ({ theme, onToggle, label }: { theme: Theme; onToggle: () => void; label: string }) => {
   return (
-    <div className="flex-1 flex items-center justify-center mr-10">
+    <div className="flex items-center justify-center">
       <div className={`theme-selection shadow-lg`}>
-        <button className="cursor-pointer" onClick={handleTheme}>
+        <button type="button" className="cursor-pointer" aria-label={label} aria-pressed={theme === "dark"} onClick={onToggle}>
           <div className={`circle ${theme === "dark" ? "dark" : ""}`}></div>
           <div className="icons-switch">
             <svg
