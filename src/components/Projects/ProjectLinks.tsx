@@ -4,11 +4,20 @@ export interface ProjectLabels {
   details: string
   demo: string
   code: string
+  technologies: string
 }
 
-const ProjectLinks = ({ project, labels }: { project: Project; labels: ProjectLabels }) => (
+interface ProjectLinkProps {
+  project: Project
+  labels: ProjectLabels
+  primaryDemo?: boolean
+}
+
+const ProjectLinks = ({ project, labels, primaryDemo }: ProjectLinkProps) => (
   <>
-    {project.link && <a href={project.link} target="_blank" rel="noopener noreferrer">{labels.demo}</a>}
+    {project.link && (
+      <a className={primaryDemo ? 'project-primary' : undefined} href={project.link} target="_blank" rel="noopener noreferrer">{labels.demo}</a>
+    )}
     {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">{labels.code}</a>}
   </>
 )

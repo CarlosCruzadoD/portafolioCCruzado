@@ -11,9 +11,9 @@ interface ProjectProp {
 }
 const Projects = (prop: ProjectProp) => {
   return (
-    <section id="portfolio" className="projects">
+    <section id="portfolio" tabIndex={-1} className="projects">
       <span id="projects" aria-hidden="true" />
-      <div className="max-w-[1200px] mx-auto py-40 text-center flex flex-col">
+      <div className="section-content">
         <SectionSvg>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -26,8 +26,8 @@ const Projects = (prop: ProjectProp) => {
           </svg>
         </SectionSvg>
 
-        <h2>{prop.title}</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-15 p-5">
+        <h2 className="section-title text-center">{prop.title}</h2>
+        <div className="projects-grid">
           {
             prop.projects.map((project, index) => (
               <CardProject 

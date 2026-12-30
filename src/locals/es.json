@@ -11,10 +11,6 @@
         "path": "#home"
       },
       {
-        "name": "Sobre mí",
-        "path": "#about"
-      },
-      {
         "name": "Experiencia",
         "path": "#experiencia"
       },
@@ -23,10 +19,15 @@
         "path": "#portfolio"
       },
       {
+        "name": "Sobre mí",
+        "path": "#about"
+      },
+      {
         "name": "Contacto",
         "path": "#contact"
       }
-    ]
+    ],
+    "skip": "Ir al contenido"
   },
   "home": {
     "headline": "Analista Programador · Desarrollador Full Stack",
@@ -36,7 +37,7 @@
   },
   "about": {
     "title": "Sobre mí",
-    "description": "Trabajo en el frontend y el backend de aplicaciones web. Mis herramientas principales son PHP, Laravel, Vue 3, JavaScript, SQL, APIs REST y Git.",
+    "description": "Trabajo en interfaces, APIs REST y bases de datos para aplicaciones con reglas de negocio. Estas son las herramientas que uso en cada parte del desarrollo.",
     "skills": "Habilidades y tecnologías",
     "tools": "Datos y herramientas",
     "education": "Educación",
@@ -51,19 +52,28 @@
         "organization": "SONIEM",
         "role": "Programador",
         "period": "Enero de 2026 a octubre de 2026",
-        "description": "Participé en la migración progresiva de SIGOWEB, un sistema interno. Trabajé en el desarrollo de módulos con Laravel y Vue 3 y en la adecuación de bases de datos durante la transición."
+        "contributions": [
+          "Participé en la migración progresiva de SIGOWEB, un sistema interno de SONIEM.",
+          "Desarrollé módulos con Laravel y Vue 3 y adecué bases de datos durante la transición."
+        ]
       },
       {
         "organization": "Asociación Peruana para Soluciones de Conflictos e Intereses",
         "role": "Pasante de Ingeniería de Sistemas",
         "period": "Septiembre de 2025 a diciembre de 2025",
-        "description": "Desarrollé un sistema de gestión de conciliaciones con Java y Spring Boot. Implementé APIs REST para administrar expedientes, asignar conciliadores y generar documentos."
+        "contributions": [
+          "Desarrollé un sistema de gestión de conciliaciones con Java y Spring Boot.",
+          "Implementé APIs REST para administrar expedientes, asignar conciliadores y generar documentos."
+        ]
       },
       {
         "organization": "Alosistemas",
         "role": "Practicante de desarrollo de software",
         "period": "Marzo de 2025 a junio de 2025",
-        "description": "Desarrollé APIs REST con Node.js y Express y colaboré en la integración de geolocalización en una aplicación móvil con React Native."
+        "contributions": [
+          "Desarrollé APIs REST con Node.js y Express.",
+          "Colaboré en la integración de geolocalización en una aplicación móvil con React Native."
+        ]
       }
     ]
   },
@@ -75,16 +85,41 @@
     "back": "Volver a proyectos",
     "technologies": "Tecnologías",
     "screenshots": "Capturas",
-    "missing": "No se encontró el proyecto."
+    "missing": "No se encontró el proyecto.",
+    "goal": "Qué resuelve",
+    "contribution": "Mi aporte",
+    "usage": "Cómo se usa",
+    "enlarge": "Ampliar captura",
+    "cases": {
+      "Biblioteca Virtual": [
+        "Permite reunir archivos PDF en un catálogo y consultar la información de cada libro desde la web.",
+        "Construí la interfaz con React, desarrollé el backend con Node.js y Express e implementé la persistencia con MySQL.",
+        "Carga un PDF, completa la ficha del libro y búscalo después en el catálogo para consultarlo."
+      ],
+      "Dashboard Librería El Amauta": [
+        "Reúne en un panel las estadísticas de libros, clientes y préstamos de una librería.",
+        "Implementé controladores REST y validaciones con Spring Boot. El panel usa Tailwind CSS y MySQL.",
+        "Desde el panel puedes consultar los indicadores. El formulario de libros permite registrar ejemplares en el catálogo."
+      ],
+      "Cuentos Históricos": [
+        "Ofrece cuentos infantiles con navegación por teclado y narración en audio para niños con discapacidad visual.",
+        "Desarrollé el sitio con HTML, CSS y JavaScript, con controles de teclado y reproducción de audio al abrir cada cuento.",
+        "Elige un cuento del catálogo con el teclado y ábrelo para escuchar la narración."
+      ],
+      "Landing Page IE": [
+        "Presenta la propuesta educativa, las instalaciones y la información de admisiones del colegio.",
+        "Desarrollé el sitio responsive con Astro y lo publiqué en GitHub Pages.",
+        "Explora las secciones del colegio o abre el formulario de admisiones desde la página."
+      ],
+      "Tienda Martita": [
+        "Permite gestionar las ventas, el inventario y los usuarios de una tienda de ropa desde una aplicación de escritorio.",
+        "Desarrollé el proyecto universitario en Java y utilicé MySQL para la persistencia de los datos.",
+        "Consulta el inventario por marca, categoría o proveedor y revisa las transacciones desde el reporte de ventas."
+      ]
+    }
   },
   "contact": {
     "title": "Contacto",
-    "email": "Correo",
-    "form": {
-      "name": "Nombre",
-      "email": "Correo electrónico",
-      "message": "Mensaje",
-      "button": "Abrir en correo"
-    }
+    "email": "Correo"
   }
 }

@@ -2,142 +2,261 @@
   {
     "titulo": "Biblioteca Virtual",
     "tipo": "Proyecto personal",
-    "tecnologias": ["React", "Node.js", "Express", "MySQL", "JavaScript", "HTML", "CSS"],
-    "descripcion": "Aplicación web para cargar, guardar y consultar libros en PDF. Desarrollé la interfaz con React, el backend con Node.js y Express y la persistencia de los documentos con MySQL.",
+    "tecnologias": [
+      "React",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "descripcion": "Aplicación web para cargar, guardar y consultar libros en PDF con React, Express y MySQL.",
     "imagen": [
       {
-        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1.png",
-        "alt": "Portada de Biblioteca Virtual con acceso al catálogo de documentos."
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1.webp",
+        "alt": "Portada de Biblioteca Virtual con acceso al catálogo de documentos.",
+        "altEn": "Biblioteca Virtual home page with an entry point to the document catalog.",
+        "width": 1600,
+        "height": 762
       },
       {
-        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img2.png",
-        "alt": "Formulario para cargar un PDF e ingresar su título, autor y sinopsis."
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img2.webp",
+        "alt": "Formulario para cargar un PDF e ingresar su título, autor y sinopsis.",
+        "altEn": "Form for uploading a PDF and entering its title, author, and synopsis.",
+        "width": 1600,
+        "height": 770
       },
       {
-        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img3.png",
-        "alt": "Catálogo de libros con portadas y opciones para leer o consultar la ficha."
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img3.webp",
+        "alt": "Catálogo de libros con portadas y opciones para leer o consultar la ficha.",
+        "altEn": "Book catalog showing covers and options to read each book or view its details.",
+        "width": 1600,
+        "height": 765
       },
       {
-        "src": "./src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img4.png",
-        "alt": "Ficha de un libro con su portada, sinopsis y opciones de edición."
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img4.webp",
+        "alt": "Ficha de un libro con su portada, sinopsis y opciones de edición.",
+        "altEn": "Book details with a cover, synopsis, and editing options.",
+        "width": 1600,
+        "height": 761
       }
     ],
     "link": "https://elaborate-cupcake-09c31a.netlify.app/",
-    "github": "https://github.com/CarlosCruzadoD/biblioteca-documents"
+    "github": "https://github.com/CarlosCruzadoD/biblioteca-documents",
+    "miniaturas": [
+      {
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1-480.webp",
+        "width": 480
+      },
+      {
+        "src": "src/img/imageProyects/BibliotecaVirtual/BibliotecaVirtual-img1-960.webp",
+        "width": 960
+      }
+    ]
   },
   {
     "titulo": "Dashboard Librería El Amauta",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["Java", "Spring Boot", "MySQL", "Tailwind CSS"],
-    "descripcion": "Proyecto universitario para gestionar datos de una librería y visualizar estadísticas de libros, clientes y préstamos. Implementé controladores REST y validaciones con Spring Boot. El panel usa Tailwind CSS y almacena los datos en MySQL.",
+    "tecnologias": [
+      "Java",
+      "Spring Boot",
+      "MySQL",
+      "Tailwind CSS"
+    ],
+    "descripcion": "Panel de estadísticas para una librería, con controladores REST y validación en Spring Boot.",
     "imagen": [
       {
-        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img1.png",
-        "alt": "Pantalla de inicio de sesión del panel de El Amauta."
+        "src": "src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4.webp",
+        "alt": "Panel de estadísticas de libros, clientes, préstamos y trabajadores.",
+        "altEn": "Dashboard with statistics for books, customers, loans, and staff.",
+        "width": 1600,
+        "height": 790
       },
       {
-        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img2.png",
-        "alt": "Formulario para agregar un libro sobre el catálogo de El Amauta."
+        "src": "src/img/imageProyects/DashboardAmauta/DashboardAmauta-img2.webp",
+        "alt": "Formulario para agregar un libro sobre el catálogo de El Amauta.",
+        "altEn": "Form for adding a book to the El Amauta catalog.",
+        "width": 1600,
+        "height": 804
       },
       {
-        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img3.png",
-        "alt": "Vista de gestión de trabajadores con buscador, estados y acciones."
-      },
-      {
-        "src": "./src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4.png",
-        "alt": "Panel de estadísticas de libros, clientes, préstamos y trabajadores."
+        "src": "src/img/imageProyects/DashboardAmauta/DashboardAmauta-img1.webp",
+        "alt": "Pantalla de inicio de sesión del panel de El Amauta.",
+        "altEn": "Sign-in screen for the El Amauta dashboard.",
+        "width": 1600,
+        "height": 803
       }
     ],
-    "github": "https://github.com/CarlosCruzadoD/springboot-fullstack"
+    "github": "https://github.com/CarlosCruzadoD/springboot-fullstack",
+    "miniaturas": [
+      {
+        "src": "src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4-480.webp",
+        "width": 480
+      },
+      {
+        "src": "src/img/imageProyects/DashboardAmauta/DashboardAmauta-img4-960.webp",
+        "width": 960
+      }
+    ]
   },
   {
     "titulo": "Cuentos Históricos",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["JavaScript", "HTML", "CSS"],
-    "descripcion": "Sitio de cuentos infantiles diseñado para niños con discapacidad visual. Permite navegar por teclado y reproduce la narración en audio al abrir cada cuento. Está desarrollado con HTML, CSS y JavaScript.",
+    "tecnologias": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "descripcion": "Biblioteca de cuentos infantiles con navegación por teclado y narración en audio.",
     "imagen": [
       {
-        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img1.png",
-        "alt": "Pantalla de bienvenida con una ilustración de dos niños sobre un libro y un botón para empezar."
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3.webp",
+        "alt": "Catálogo con buscador y portadas de los cuentos disponibles.",
+        "altEn": "Story catalog with a search field and book covers.",
+        "width": 1600,
+        "height": 761
       },
       {
-        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img2.png",
-        "alt": "Formulario de inicio de sesión junto a la ilustración de bienvenida."
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img5.webp",
+        "alt": "Vista de lectura de Un cuento de Navidad con el texto y los controles del cuento.",
+        "altEn": "Reading view of A Christmas Carol with story text and controls.",
+        "width": 1600,
+        "height": 760
       },
       {
-        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3.png",
-        "alt": "Catálogo con buscador y portadas de los cuentos disponibles."
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img4.webp",
+        "alt": "Vista previa de Un cuento de Navidad junto al catálogo de historias.",
+        "altEn": "A preview of A Christmas Carol beside the story catalog.",
+        "width": 1600,
+        "height": 760
       },
       {
-        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img4.png",
-        "alt": "Vista previa de Un cuento de Navidad junto al catálogo de historias."
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img1.webp",
+        "alt": "Pantalla de bienvenida con una ilustración de dos niños sobre un libro y un botón para empezar.",
+        "altEn": "Welcome screen with an illustration of two children on a book and a start button.",
+        "width": 1600,
+        "height": 757
       },
       {
-        "src": "./src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img5.png",
-        "alt": "Vista de lectura de Un cuento de Navidad con el texto y los controles del cuento."
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img2.webp",
+        "alt": "Formulario de inicio de sesión junto a la ilustración de bienvenida.",
+        "altEn": "Sign-in form next to the welcome illustration.",
+        "width": 1600,
+        "height": 756
       }
     ],
-    "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos"
+    "github": "https://github.com/CarlosCruzadoD/CuentosHistoricos",
+    "miniaturas": [
+      {
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3-480.webp",
+        "width": 480
+      },
+      {
+        "src": "src/img/imageProyects/CuentosHistoricos/CuentosHistoricos-img3-960.webp",
+        "width": 960
+      }
+    ]
   },
   {
     "titulo": "Landing Page IE",
     "tipo": "Proyecto personal",
-    "tecnologias": ["Astro", "JavaScript", "HTML", "CSS"],
-    "descripcion": "Página informativa adaptable a distintos tamaños de pantalla para una institución educativa. Presenta la propuesta del colegio, sus instalaciones y el formulario de admisiones. Está desarrollada con Astro y publicada en GitHub Pages.",
+    "tecnologias": [
+      "Astro",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "descripcion": "Sitio responsive en Astro para presentar un colegio, sus instalaciones y admisiones.",
     "imagen": [
       {
-        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img1.png",
-        "alt": "Portada del Colegio Nuestra Señora de Montserrat con una presentación y un enlace de contacto."
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img1.webp",
+        "alt": "Portada del Colegio Nuestra Señora de Montserrat con una presentación y un enlace de contacto.",
+        "altEn": "Nuestra Señora de Montserrat school home page with an introduction and a contact link.",
+        "width": 1600,
+        "height": 803
       },
       {
-        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img2.png",
-        "alt": "Formulario de admisiones sobre una fotografía del alumnado."
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img2.webp",
+        "alt": "Formulario de admisiones sobre una fotografía del alumnado.",
+        "altEn": "Admissions form displayed over a photo of students.",
+        "width": 1600,
+        "height": 807
       },
       {
-        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img3.png",
-        "alt": "Sección de instalaciones y recursos con una lista de los servicios del colegio."
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img3.webp",
+        "alt": "Sección de instalaciones y recursos con una lista de los servicios del colegio.",
+        "altEn": "Facilities and resources section listing the school's services.",
+        "width": 1600,
+        "height": 817
       },
       {
-        "src": "./src/img/imageProyects/LandingPageIE/LandingPageIE-img4.png",
-        "alt": "Tarjetas sobre la trayectoria, el enfoque educativo, la infraestructura y el equipo docente."
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img4.webp",
+        "alt": "Tarjetas sobre la trayectoria, el enfoque educativo, la infraestructura y el equipo docente.",
+        "altEn": "Cards introducing the school's history, educational approach, facilities, and staff.",
+        "width": 1600,
+        "height": 811
       }
     ],
     "link": "https://carloscruzadod.github.io/landing-page-astro-ie/",
-    "github": "https://github.com/CarlosCruzadoD/landing-page-astro-ie"
+    "github": "https://github.com/CarlosCruzadoD/landing-page-astro-ie",
+    "miniaturas": [
+      {
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img1-480.webp",
+        "width": 480
+      },
+      {
+        "src": "src/img/imageProyects/LandingPageIE/LandingPageIE-img1-960.webp",
+        "width": 960
+      }
+    ]
   },
   {
     "titulo": "Tienda Martita",
     "tipo": "Proyecto universitario",
-    "tecnologias": ["Java", "MySQL"],
-    "descripcion": "Aplicación de escritorio para registrar ventas y administrar productos, inventario y usuarios de una tienda de ropa. Está desarrollada en Java y usa MySQL para almacenar los datos.",
+    "tecnologias": [
+      "Java",
+      "MySQL"
+    ],
+    "descripcion": "Aplicación de escritorio en Java y MySQL para gestionar ventas e inventario.",
     "imagen": [
       {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img1.png",
-        "alt": "Pantalla de inicio de sesión de la tienda de ropa Martita."
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img4.webp",
+        "alt": "Reporte de ventas con filtros y una opción para exportar a Excel.",
+        "altEn": "Sales report with filters and an option to export to Excel.",
+        "width": 795,
+        "height": 561
       },
       {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img2.png",
-        "alt": "Pantalla de bienvenida con el perfil de una trabajadora y el menú de operaciones."
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img5.webp",
+        "alt": "Consulta de inventario con un listado de productos y filtros por marca, categoría y proveedor.",
+        "altEn": "Inventory view with filters for brands, categories, and suppliers.",
+        "width": 837,
+        "height": 704
       },
       {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img3.png",
-        "alt": "Pantalla de bienvenida con el perfil de un trabajador y sus datos de contacto."
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img1.webp",
+        "alt": "Pantalla de inicio de sesión de la tienda de ropa Martita.",
+        "altEn": "Sign-in screen for the Martita clothing store application.",
+        "width": 789,
+        "height": 478
       },
       {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img4.png",
-        "alt": "Reporte de ventas con filtros y una opción para exportar a Excel."
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img6.webp",
+        "alt": "Diagrama de las tablas y relaciones de la base de datos de la tienda.",
+        "altEn": "Diagram of the store database tables and relationships.",
+        "width": 821,
+        "height": 859
+      }
+    ],
+    "miniaturas": [
+      {
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img4-480.webp",
+        "width": 480
       },
       {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img5.png",
-        "alt": "Consulta de inventario con un listado de productos y filtros por marca, categoría y proveedor."
-      },
-      {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img6.png",
-        "alt": "Diagrama de las tablas y relaciones de la base de datos de la tienda."
-      },
-      {
-        "src": "./src/img/imageProyects/TiendaMartita/TiendaMartita-img7.png",
-        "alt": "Vista tabular de los registros de trabajadores en la base de datos."
+        "src": "src/img/imageProyects/TiendaMartita/TiendaMartita-img4-795.webp",
+        "width": 795
       }
     ]
   }

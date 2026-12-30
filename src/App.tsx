@@ -55,6 +55,7 @@ function App() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">{locale.header.skip}</a>
       <Header
         links={headerLinks}
         labels={locale.header}
@@ -63,7 +64,7 @@ function App() {
         theme={theme}
         onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
       />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         {isDetail ? (
           <ProjectDetail
             project={displayProjects.find(entry => entry.titulo === project?.titulo)}
@@ -73,17 +74,10 @@ function App() {
         ) : (
           <>
             <Home {...locale.home} />
-            <AboutMe {...locale.about} />
             <Experience {...locale.experience} />
             <Projects title={locale.projects.title} projects={displayProjects} labels={locale.projects} />
-            <Contact
-              title={locale.contact.title}
-              email={locale.contact.email}
-              emailLabel={locale.contact.form.email}
-              name={locale.contact.form.name}
-              message={locale.contact.form.message}
-              btn={locale.contact.form.button}
-            />
+            <AboutMe {...locale.about} />
+            <Contact {...locale.contact} />
           </>
         )}
       </main>

@@ -11,10 +11,6 @@
         "path": "#home"
       },
       {
-        "name": "About Me",
-        "path": "#about"
-      },
-      {
         "name": "Experience",
         "path": "#experiencia"
       },
@@ -23,10 +19,15 @@
         "path": "#portfolio"
       },
       {
+        "name": "About Me",
+        "path": "#about"
+      },
+      {
         "name": "Contact",
         "path": "#contact"
       }
-    ]
+    ],
+    "skip": "Skip to content"
   },
   "home": {
     "headline": "Programmer Analyst · Full Stack Developer",
@@ -36,7 +37,7 @@
   },
   "about": {
     "title": "About me",
-    "description": "I work on the frontend and backend of web applications. My core tools are PHP, Laravel, Vue 3, JavaScript, SQL, REST APIs, and Git.",
+    "description": "I work on interfaces, REST APIs, and databases for applications with business rules. These are the tools I use across the stack.",
     "skills": "Technical skills",
     "tools": "Data and tools",
     "education": "Education",
@@ -51,19 +52,28 @@
         "organization": "SONIEM",
         "role": "Programmer",
         "period": "January 2026 to October 2026",
-        "description": "I helped migrate SIGOWEB, an internal system, in stages. I worked on modules with Laravel and Vue 3 and adapted databases during the transition."
+        "contributions": [
+          "I helped migrate SIGOWEB, an internal SONIEM system, in stages.",
+          "I developed modules with Laravel and Vue 3 and adapted databases during the transition."
+        ]
       },
       {
         "organization": "Asociación Peruana para Soluciones de Conflictos e Intereses",
         "role": "Systems Engineering Intern",
         "period": "September 2025 to December 2025",
-        "description": "I built a case management system for conciliation with Java and Spring Boot. I implemented REST APIs for managing case files, assigning conciliators, and generating documents."
+        "contributions": [
+          "I built a conciliation case management system with Java and Spring Boot.",
+          "I implemented REST APIs to manage case files, assign conciliators, and generate documents."
+        ]
       },
       {
         "organization": "Alosistemas",
         "role": "Software Development Intern",
         "period": "March 2025 to June 2025",
-        "description": "I developed REST APIs with Node.js and Express and helped integrate geolocation into a React Native mobile app."
+        "contributions": [
+          "I developed REST APIs with Node.js and Express.",
+          "I helped integrate geolocation into a React Native mobile app."
+        ]
       }
     ]
   },
@@ -77,21 +87,46 @@
     "screenshots": "Screenshots",
     "missing": "Project not found.",
     "descriptions": {
-      "Biblioteca Virtual": "A web app for uploading, storing, and browsing PDF books. I built the React interface and the Node.js and Express backend, and used MySQL to store documents.",
-      "Dashboard Librería El Amauta": "A university project for managing bookstore data and displaying book, customer, and loan statistics. I implemented REST controllers and validation with Spring Boot. The dashboard uses Tailwind CSS and MySQL.",
-      "Cuentos Históricos": "A children's storytelling site designed for children with visual impairments. It supports keyboard navigation and plays audio narration when a story opens. Built with HTML, CSS, and JavaScript.",
-      "Landing Page IE": "A responsive website presenting a school, its facilities, and its admissions form. Built with Astro and hosted on GitHub Pages.",
-      "Tienda Martita": "A desktop app for recording sales and managing products, inventory, and users at a clothing store. Built in Java with MySQL for data storage."
+      "Biblioteca Virtual": "A web app for uploading and browsing PDF books, with a React interface, an Express backend, and MySQL storage.",
+      "Dashboard Librería El Amauta": "A bookstore statistics dashboard with Spring Boot REST controllers and validation.",
+      "Cuentos Históricos": "Children's stories with keyboard navigation and audio narration.",
+      "Landing Page IE": "A responsive school website for facilities and admissions, built with Astro.",
+      "Tienda Martita": "A Java and MySQL desktop application for clothing store sales and inventory."
+    },
+    "goal": "What it does",
+    "contribution": "My contribution",
+    "usage": "How to use it",
+    "enlarge": "Enlarge screenshot",
+    "cases": {
+      "Biblioteca Virtual": [
+        "Collects PDF files in a catalog and makes each book's details available on the web.",
+        "I built the React interface and the Node.js and Express backend, and implemented data storage with MySQL.",
+        "Upload a PDF, fill in the book details, and find it later in the catalog."
+      ],
+      "Dashboard Librería El Amauta": [
+        "Brings together a bookstore's book, customer, and loan statistics in a dashboard.",
+        "I implemented REST controllers and validation with Spring Boot. The dashboard uses Tailwind CSS and MySQL.",
+        "Use the dashboard to browse statistics. The book form lets you add titles to the catalog."
+      ],
+      "Cuentos Históricos": [
+        "Offers children's stories with keyboard navigation and audio narration for children with visual impairments.",
+        "I built the site with HTML, CSS, and JavaScript, with keyboard controls and audio that plays when a story opens.",
+        "Choose a story from the catalog using the keyboard and open it to listen to the narration."
+      ],
+      "Landing Page IE": [
+        "Introduces the school's educational approach, facilities, and admissions information.",
+        "I developed the responsive site with Astro and published it on GitHub Pages.",
+        "Explore the school sections or open the admissions form from the site."
+      ],
+      "Tienda Martita": [
+        "Helps manage sales, inventory, and users at a clothing store from a desktop application.",
+        "I developed the university project in Java and used MySQL to store data.",
+        "Filter inventory by brand, category, or supplier and review transactions in the sales report."
+      ]
     }
   },
   "contact": {
     "title": "Contact",
-    "email": "Email",
-    "form": {
-      "name": "Name",
-      "email": "Email address",
-      "message": "Message",
-      "button": "Open in email app"
-    }
+    "email": "Email"
   }
 }

@@ -3,35 +3,47 @@ import ProjectLinks, { type ProjectLabels } from './ProjectLinks'
 
 interface DetailProps {
   project: Project | undefined
-  labels: ProjectLabels & { back: string; technologies: string; screenshots: string; missing: string }
+  labels: ProjectLabels & { back: string; screenshots: string; missing: string; goal: string; contribution: string; usage: string; enlarge: string }
   cvLabel: string
 }
 
 const ProjectDetail = ({ project, labels, cvLabel }: DetailProps) => (
-  <section className="projects project-detail px-5 pb-24 pt-32 min-h-screen">
-    <div className="max-w-[1000px] mx-auto">
-      <div className="card-btn-container flex flex-wrap gap-3 mb-8">
+  <section className="projects project-detail">
+    <div className="project-detail-wrap">
+      <div className="card-btn-container project-detail-nav">
         <a href="./index.html#portfolio">← {labels.back}</a>
-        <a className="project-primary" {...cvDownload}>{cvLabel}</a>
+        <a {...cvDownload}>{cvLabel}</a>
       </div>
       {project ? (
-        <article className="card-container project-detail-card p-5 md:p-8">
-          <h1 className="text-3xl md:text-4xl font-bold">{project.titulo}</h1>
-          <p className="mt-2">{project.tipo}</p>
-          <p className="mt-5">{project.descripcion}</p>
+        <article className="project-detail-card">
+          <p className="project-type">{project.tipo}</p>
+          <h1>{project.titulo}</h1>
           {(project.link || project.github) && (
-            <div className="card-btn-container mt-5 flex flex-wrap gap-2">
-              <ProjectLinks project={project} labels={labels} />
+            <div className="card-btn-container project-detail-actions">
+              <ProjectLinks project={project} labels={labels} primaryDemo />
             </div>
           )}
+          <dl className="project-case">
+            {[labels.goal, labels.contribution, labels.usage].map((label, index) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{project.caso[index]}</dd>
+              </div>
+            ))}
+          </dl>
           <h2>{labels.technologies}</h2>
-          <ul className="tag-container flex flex-wrap gap-2">
+          <ul className="tag-container">
             {project.tecnologias.map(tech => <li key={tech}>{tech}</li>)}
           </ul>
           <h2>{labels.screenshots}</h2>
-          <div className="grid gap-4">
-            {project.imagen.map(image => (
-              <img key={image.src} src={image.src} alt={image.alt} loading="lazy" className="w-full rounded-2xl" />
+          <div className="project-gallery">
+            {project.imagen.map(({ src, alt, width, height }, index) => (
+              <figure key={src}>
+                <a href={src} target="_blank" rel="noopener noreferrer" aria-label={labels.enlarge + ' · ' + alt}>
+                  <img src={src} alt={alt} width={width} height={height} loading={index === 0 ? 'eager' : 'lazy'} />
+                </a>
+                <figcaption>{alt}</figcaption>
+              </figure>
             ))}
           </div>
         </article>

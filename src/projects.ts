@@ -1,4 +1,5 @@
 import catalog from './proyectos.json'
+import es from './locals/es.json'
 import en from './locals/en.json'
 
 export const cvDownload = {
@@ -6,27 +7,41 @@ export const cvDownload = {
   download: 'CV-Carlos-Cruzado.pdf',
 }
 
-const assets = import.meta.glob<string>('./img/imageProyects/*/*.png', {
+const assets = import.meta.glob<string>('./img/imageProyects/*/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',
 })
 
+function assetUrl(source: string) {
+  return assets[source.replace(/^src\//, './')]
+}
+
 const projects = catalog.map(project => ({
   ...project,
-  imagen: project.imagen.map(({ src, alt }) => ({ src: assets[src.replace('./src/', './')], alt })),
+  imagen: project.imagen.map(image => ({ ...image, src: assetUrl(image.src) })),
+  miniaturas: project.miniaturas.map(image => ({ ...image, src: assetUrl(image.src) })),
 }))
 
-export type Project = typeof projects[number]
+type ProjectTitle = keyof typeof es.projects.cases
 
 export function projectCatalog(language: 'es' | 'en') {
-  if (language === 'es') return projects
-  return projects.map(project => ({
-    ...project,
-    tipo: project.tipo === 'Proyecto personal' ? 'Personal project' : 'University project',
-    descripcion: en.projects.descriptions[project.titulo as keyof typeof en.projects.descriptions],
-  }))
+  return projects.map(project => {
+    const title = project.titulo as ProjectTitle
+    const isEnglish = language === 'en'
+    return {
+      ...project,
+      tipo: isEnglish
+        ? (project.tipo === 'Proyecto personal' ? 'Personal project' : 'University project')
+        : project.tipo,
+      descripcion: isEnglish ? en.projects.descriptions[title] : project.descripcion,
+      imagen: project.imagen.map(image => ({ ...image, alt: isEnglish ? image.altEn : image.alt })),
+      caso: (isEnglish ? en : es).projects.cases[title],
+    }
+  })
 }
+
+export type Project = ReturnType<typeof projectCatalog>[number]
 
 export function findProject(title: string | null) {
   return projects.find(project => project.titulo.localeCompare(title ?? '', 'es', { sensitivity: 'base' }) === 0)

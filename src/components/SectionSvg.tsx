@@ -7,7 +7,7 @@ interface SectionSvgProps {
 
 const SectionSvg = ({ children }: SectionSvgProps) => {
   return (
-    <div className="icon-container flex items-center justify-center">
+    <div className="icon-container flex items-center justify-center" aria-hidden="true">
         {children}
     </div>
   )

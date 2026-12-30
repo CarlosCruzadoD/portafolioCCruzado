@@ -14,8 +14,8 @@ interface AboutMeProps {
 
 const AboutMe = ({ title, description, skills, tools, education, degree, university, degreeStatus }: AboutMeProps) => {
   return (
-    <section id="about" className="about-me">
-      <div className="max-w-[1200px] mx-auto py-40 text-center flex flex-col">
+    <section id="about" tabIndex={-1} className="about-me">
+      <div className="section-content text-center">
         <div className="about-me-container">
           <SectionSvg>
             <svg
@@ -28,14 +28,14 @@ const AboutMe = ({ title, description, skills, tools, education, degree, univers
               <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5m0-8c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3M4 22h16c.55 0 1-.45 1-1v-1c0-3.86-3.14-7-7-7h-4c-3.86 0-7 3.14-7 7v1c0 .55.45 1 1 1m6-7h4c2.76 0 5 2.24 5 5H5c0-2.76 2.24-5 5-5"></path>
             </svg>
           </SectionSvg>
-          <h2 className="font-bold">{title}</h2>
-          <p className="text-xl mt-5 p-5">
+          <h2 className="section-title">{title}</h2>
+          <p className="about-description">
             {description}
           </p>
         </div>
-        <div className="skills-container mt-20">
+        <div className="skills-container mt-6">
           <h3 className="font-medium">{skills}</h3>
-          <div className="card-skills-container grid gap-[10px] p-5">
+          <div className="card-skills-container grid gap-3 mt-3">
             <div className="card-skills row-1 col-1">
               <div className="flex items-center justify-center gap-2">
                 <svg
@@ -101,7 +101,7 @@ const AboutMe = ({ title, description, skills, tools, education, degree, univers
             </div>
           </div>
         </div>
-        <div className="mt-12 px-5">
+        <div className="about-education mt-6">
           <h3 className="font-medium">{education}</h3>
           <p className="mt-3 font-semibold">{degree}</p>
           <p>{university}</p>

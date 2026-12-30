@@ -9,25 +9,34 @@ interface CardProjectProps {
 
 const CardProject = ({ project, labels, featured }: CardProjectProps) => {
   const cover = project.imagen[0]
+  const link = projectUrl(project.titulo)
 
   return (
-    <article className={'card-container project-card text-start shadow-sm hover:shadow-md transition-shadow' + (featured ? ' project-featured' : '')}>
-      {cover && (
-        <a href={projectUrl(project.titulo)} className="card-img-container block h-48" aria-label={labels.details + ' · ' + project.titulo}>
-          <img src={cover.src} alt={cover.alt} loading="lazy" />
-        </a>
-      )}
-      <div className="p-5">
-        <h3 className="text-lg font-bold">{project.titulo}</h3>
-        <p className="text-sm mb-2">{project.tipo}</p>
-        <p>{project.descripcion}</p>
-      </div>
-      <ul className="tag-container px-5 flex flex-wrap gap-2 mb-5">
-        {project.tecnologias.map(tech => <li key={tech} className="text-xs">{tech}</li>)}
-      </ul>
-      <div className="card-btn-container px-5 pb-3 flex flex-wrap gap-2">
-        <a className="project-primary" href={projectUrl(project.titulo)}>{labels.details}</a>
-        <ProjectLinks project={project} labels={labels} />
+    <article className={featured ? 'project-card project-featured' : 'project-card'}>
+      <a href={link} className="card-img-container">
+        <img
+          src={project.miniaturas[0].src}
+          srcSet={project.miniaturas.map(({ src, width }) => src + ' ' + width + 'w').join(', ')}
+          sizes={featured ? '(min-width: 1024px) 620px, (min-width: 768px) 50vw, calc(100vw - 56px)' : '(min-width: 1240px) 575px, (min-width: 640px) 46vw, calc(100vw - 56px)'}
+          alt={cover.alt}
+          width={cover.width}
+          height={cover.height}
+          loading="lazy"
+        />
+      </a>
+      <div className="project-content">
+        <div>
+          <p className="project-type">{project.tipo}</p>
+          <h3>{project.titulo}</h3>
+          <p className="project-summary">{project.descripcion}</p>
+        </div>
+        <ul className="tag-container" aria-label={labels.technologies}>
+          {project.tecnologias.slice(0, 4).map(tech => <li key={tech}>{tech}</li>)}
+        </ul>
+        <div className="card-btn-container">
+          <a className="project-primary" href={link}>{labels.details}</a>
+          <ProjectLinks project={project} labels={labels} />
+        </div>
       </div>
     </article>
   )

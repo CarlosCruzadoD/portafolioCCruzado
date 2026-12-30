@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Language } from './Header/Language'
 import ThemeSelection from './Header/ThemeSelection'
 import './styles/header.css'
@@ -12,73 +12,107 @@ interface HeaderProps {
   onToggleTheme: () => void
 }
 
+function keepFocusInMenu(event: KeyboardEvent<HTMLDialogElement>) {
+  if (event.key !== 'Tab') return
+  const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary'))
+    .filter(control => control.matches('summary') || !control.closest('details:not([open])'))
+  const first = controls[0]
+  const last = controls.at(-1)
+
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault()
+    last?.focus()
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault()
+    first?.focus()
+  }
+}
+
 const Header = ({ links, labels, language, onLanguageChange, theme, onToggleTheme }: HeaderProps) => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuButton = useRef<HTMLButtonElement>(null)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const closeButton = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    if (!menuOpen) return
     const desktop = window.matchMedia('(min-width: 64rem)')
     const closeAtDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) setMenuOpen(false)
+      if (event.matches) dialog.current?.close()
     }
-    document.body.classList.add('mobile-menu-open')
     desktop.addEventListener('change', closeAtDesktop)
-    return () => {
-      document.body.classList.remove('mobile-menu-open')
-      desktop.removeEventListener('change', closeAtDesktop)
+    return () => desktop.removeEventListener('change', closeAtDesktop)
+  }, [])
+
+  function openMenu() {
+    dialog.current?.showModal()
+    setMenuOpen(true)
+    closeButton.current?.focus()
+  }
+
+  function followMobileLink(path: string) {
+    dialog.current?.close()
+    if (path.startsWith('#')) {
+      requestAnimationFrame(() => document.getElementById(path.slice(1))?.focus({ preventScroll: true }))
     }
-  }, [menuOpen])
+  }
 
   const languageControl = <Language language={language} onChange={onLanguageChange} label={labels.language} />
   const themeControl = <ThemeSelection theme={theme} onToggle={onToggleTheme} label={labels.theme} />
 
   return (
-    <header className="fixed top-0 z-50 w-full" onKeyDown={event => {
-      if (event.key === 'Escape' && !event.defaultPrevented && menuOpen) {
-        setMenuOpen(false)
-        menuButton.current?.focus()
-      }
-    }}>
-      <div className="lg:hidden menu-container flex justify-end p-3" data-open={menuOpen}>
+    <header className="site-header fixed top-0 z-50 w-full">
+      <div className="header-shell lg:hidden">
+        <a className="header-brand" href={links[0].path}>Carlos Cruzado</a>
         <button
-          ref={menuButton}
           type="button"
-          className="hamburguer-menu"
+          className="menu-toggle"
           aria-controls="mobile-navigation"
           aria-expanded={menuOpen}
-          aria-label={menuOpen ? labels.close : labels.open}
-          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={labels.open}
+          onClick={openMenu}
         >
-          <span className="menu-top" />
-          <span className="menu-middle" />
-          <span className="menu-bottom" />
+          <svg aria-hidden="true" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" viewBox="0 0 24 24">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
-        <nav id="mobile-navigation" className="list-menu-container" aria-label={labels.navigation} inert={!menuOpen}>
-          <div className="list-menu-hamburguer">
-            <ul className="w-full max-w-[400px] text-center flex flex-col gap-1 p-4">
+      </div>
+      <dialog
+        id="mobile-navigation"
+        ref={dialog}
+        className="mobile-dialog"
+        aria-label={labels.navigation}
+        onClose={() => setMenuOpen(false)}
+        onKeyDown={keepFocusInMenu}
+      >
+        <div className="mobile-menu-panel">
+          <button type="button" ref={closeButton} className="menu-toggle menu-close" aria-label={labels.close} onClick={() => dialog.current?.close()}>
+            <svg aria-hidden="true" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" viewBox="0 0 24 24">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+          <nav aria-label={labels.navigation} className="mobile-menu-nav">
+            <ul>
               {links.map(link => (
-                <li key={link.path}><a href={link.path} onClick={() => setMenuOpen(false)}>{link.name}</a></li>
+                <li key={link.path}><a href={link.path} onClick={() => followMobileLink(link.path)}>{link.name}</a></li>
               ))}
             </ul>
-            <div className="flex flex-wrap justify-center gap-4 px-4">
-              {themeControl}
-              {languageControl}
-            </div>
-          </div>
-        </nav>
-      </div>
-      <div className="hidden lg:flex items-center gap-4 px-6 py-4">
-        {languageControl}
-        <div className="backdrop-blur-lg list-header flex-1 flex justify-between gap-4 shadow-xl rounded-4xl items-center py-5 px-6 max-w-[1200px] mx-auto">
-          <a href={links[0].path} className="text-xl xl:text-2xl whitespace-nowrap">Carlos Cruzado</a>
-          <nav aria-label={labels.navigation}>
-            <ul className="flex gap-3 xl:gap-4 whitespace-nowrap">
-              {links.map(link => <li key={link.path}><a href={link.path}>{link.name}</a></li>)}
-            </ul>
           </nav>
+          <div className="mobile-menu-controls">
+            {themeControl}
+            {languageControl}
+          </div>
         </div>
-        {themeControl}
+      </dialog>
+      <div className="header-shell header-desktop hidden lg:flex">
+        <a className="header-brand" href={links[0].path}>Carlos Cruzado</a>
+        <nav aria-label={labels.navigation}>
+          <ul>
+            {links.map(link => <li key={link.path}><a href={link.path}>{link.name}</a></li>)}
+          </ul>
+        </nav>
+        <div className="header-controls">
+          {languageControl}
+          {themeControl}
+        </div>
       </div>
     </header>
   )
